@@ -1,37 +1,116 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>潘子龙 · Zilong Pan | AI Portfolio</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;width:88%;max-width:1320;background:#f7f7f3;color:#191c21;font:16px/1.7 Arial,'PingFang SC',sans-serif}a{color:inherit;text-decoration:none}header,nav,footer,.row,.buttons{display:flex;align-items:center;justify-content:space-between}header{height:82px;border-bottom:1px solid #bbb}nav,.buttons{gap:26px;font-size:14px}.brand{font:bold 22px Arial;letter-spacing:-1px}.brand i{display:inline-block;width:16px;height:16px;background:#ff5025;border-radius:50%;margin-right:8px}a:hover,summary:hover{color:#cc3710}.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:5vw 0}small,time,figcaption{font:12px/1.5 monospace;letter-spacing:.06em}small{color:#b73309}h1{font-size:clamp(65px,8.6vw,132px);line-height:.93;letter-spacing:-.075em;margin:30px 0}h1 span{display:block;font-size:.42em;letter-spacing:.03em;margin-top:23px}p{color:#525760;max-width:38em;line-height:1.9}.buttons{justify-content:start;margin-top:30px;gap:18px}.pill{padding:12px 21px;background:#191c21;color:white;border-radius:40px}.pill:hover{background:#d73a0b;color:white}figure{margin:0;position:relative;background:radial-gradient(#c9c9c7 .8px,transparent 1px) 0 0/18px 18px}canvas{display:block;width:100%;aspect-ratio:1.1}figcaption{text-align:right;background:#f7f7f3;padding-top:8px;color:#555}section,footer{border-top:1.5px solid;padding:32px 0 62px}h2{margin:0 0 25px;font-size:29px;letter-spacing:-1px}h2 small{margin-left:14px}details,.job{border-top:1px solid #ccc;padding:23px 0}summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:8% 54% 1fr auto;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:28px monospace}details[open] summary:after{content:'−'}strong{font-size:clamp(20px,2.2vw,34px);letter-spacing:-.04em}details article{margin-left:8%;max-width:740px;padding:10px 0}article a{border-bottom:1px solid}time{color:#62666a}.job p{margin:6px 0}footer{font-size:14px}section:last-of-type{padding-bottom:44px}
-@media(max-width:760px){header{height:65px}nav{gap:14px;font-size:13px}.brand{font-size:19px}.hero{display:block;padding:44px 0 32px}h1{font-size:17vw;margin:22px 0}p{font-size:15px}figure{margin:30px auto 0;max-width:410px}summary{grid-template-columns:10% 1fr auto}summary time{grid-area:2/2}summary:after{grid-area:1/3}details article{margin-left:10%}.row{display:block}h2{font-size:25px}section{padding:24px 0}footer{font-size:12px}.buttons{gap:13px}}
-</style>
-<header id="top"><a class="brand" href="#top"><i></i>ZILO</a><nav><a href="#work">作品</a><a href="#about">经历</a><a href="#cv">简历 ↓</a></nav></header>
-<main><div class="hero"><div><small>AI PRODUCT &amp; INTERACTION DESIGN</small><h1>Zilong Pan<span>潘子龙</span></h1>
-<b>懂用户、懂战略、懂工程，更懂模型的交叉型 AI 产品经理</b>
-<p>我在字节跳动做 Agent 与模型评测，关注工业制造与具身智能。过去，我也把语音、手势和脑电信号接入座舱与 VR，探索人与 AI 如何协作。</p>
-<div class="buttons"><a class="pill" href="#work">看精选作品 ↓</a><a href="resume.pdf" target="_blank" rel="noopener">阅读简历 PDF ↗</a></div></div>
-<figure><canvas aria-label="旋转的三维环结线框"></canvas><figcaption>FIG. 01　/　TORUS KNOT　(2, 3)</figcaption></figure></div>
-<section id="work"><h2>精选作品 <small>SELECTED WORK</small></h2>
-<details open><summary><small>01</small><strong>Active Cabin OS</strong><time>Personal Agent · 2026</time></summary><article><b>舱驾一体主动式智能座舱　/　第一开发、架构负责人</b><p>当驾驶员说“赶飞机”，座舱如何把模糊意图变成一组可执行的动作？我把车辆状态与多轮对话接入服务编排 Agent，通过 Function Calling 联动导航、空调、座椅与氛围灯。</p><p>在 CARLA 中搭建 8 套场景，复现前车急停等 6 类交通事件。MOZA 力反馈方向盘与三联屏 HMI 同步呈现驾驶反馈，界面依据车流密度调整信息层级，控制驾驶员的认知负荷。</p><a href="https://github.com/ZILO-Pan/Smart-Driving-Cockpit-2022-SCUT-">查看项目源码 ↗</a></article></details>
-<details><summary><small>02</small><strong>广汽丰田「创变者」</strong><time>Multimodal AI · 2025</time></summary><article>全国汽车设计大赛总冠军<p>围绕疲劳、晕车与氛围调节场景，把通义千问 Omni、语音 API 与 TGAM 脑电模块接入座舱原型。我用 Unity 开发 3D 车载界面，并完成氛围灯电路与嵌入式控制程序。</p></article></details>
-<details><summary><small>03</small><strong>意念交互</strong><time>VR / EEG · 2025</time></summary><article>独立开发 · 数字媒体科技作品竞赛全国三等奖<p>在 VR 中用手势移动和抓取，用视线选择目标，用语音发出指令，用脑电状态控制能量积累。通过约 20 人的测试与 NASA-TLX 量表，调整触发阈值和手势映射。</p></article></details>
-<details><summary><small>04</small><strong>工地无人机风险排除仿真</strong><time>Simulation · 2025</time></summary><article><p>从建筑工地作业风险出发，负责需求定义与技术架构。在 Unity 中搭建极端环境训练场景，开发非标准控制器的飞行控制功能。</p></article></details></section>
-<section id="about"><h2>个人经历 <small>EXPERIENCE</small></h2>
-<div class="job"><div class="row"><b>字节跳动 · Agent 与模型评测</b><time>2026.07 — 至今</time></div><p>聚焦工业制造 Benchmark、CAE 工程仿真 Agent 与具身智能评测，参与评测框架设计，主导工业工程领域适配。</p></div>
-<div class="job"><div class="row"><b>梅赛德斯-奔驰（中国） · AI Agent 工程实习生</b><time>2026.01 — 2026.07</time></div><p>从业务对象与规则建模出发，开发采购财务合规多 Agent 原型，覆盖规则校验、证据检索与异常解释。</p></div>
-<div class="job"><div class="row"><b>清华大学未来实验室 · 多模态交互研究实习生</b><time>2025.05 — 2025.09</time></div><p>探索极端环境下的人机协作，结合手势骨骼数据、视觉理解与语境信息识别操作意图。</p></div>
-<div class="job row"><b>华南理工大学 · 信息与交互设计本科</b><time>2022.09 — 2026.06</time></div></section>
-<section id="cv"><h2>个人简历 <small>RÉSUMÉ</small></h2><p>中文版 · PDF · 5 页</p><div class="buttons"><a class="pill" href="resume.pdf" download="潘子龙_简历_完整版_v4.pdf">下载简历 ↓</a><a href="resume.pdf" target="_blank" rel="noopener">在线阅读 ↗</a></div></section></main>
-<footer><a href="https://github.com/ZILO-Pan">GitHub / ZILO-Pan ↗</a><a href="#top">返回顶部 ↑</a></footer>
-<script>
-const c=document.querySelector('canvas'),g=c.getContext('2d'),{sin,cos,PI}=Math;
-c.width=1100;c.height=1000;g.translate(550,500);
-const rings=Array.from({length:172},(_,i)=>{let t=i*PI/86,r=265+105*cos(3*t);return [r*cos(2*t),r*sin(2*t),145*sin(3*t)]});
-function draw(ms){
- g.clearRect(-550,-500,1100,1000);
- let a=ms*.00015+.55;
- let pts=rings.map(([x,y,z])=>[x*cos(a)-z*sin(a),y*.83-(x*sin(a)+z*cos(a))*.558,y*.558+(x*sin(a)+z*cos(a))*.83]);
- pts.map(([x,y,z],i)=>{let [u,v,w]=pts[(i+1)%172];return {x,y,z,i,angle:Math.atan2(v-y,u-x),k:Math.abs(w-z)/Math.hypot(u-x,v-y,w-z)}}).sort((a,b)=>a.z-b.z).forEach(({x,y,z,i,angle,k})=>{
- g.beginPath();g.ellipse(x,y,Math.max(1,94*k),94,angle,0,2*PI);g.fillStyle='#f7f7f3';g.fill();g.lineWidth=2.6;g.strokeStyle=i<22?'#ff5025':'#191c21';g.stroke()})
-}
-let last=-100;function frame(t){if(t-last>40){draw(t);last=t}requestAnimationFrame(frame)}
-draw(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame)
-</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>潘子龙 Zilong Pan — AI 产品与交互设计</title>
+<meta name="description" content="潘子龙的个人作品与简历。字节跳动 Agent 与模型评测、奔驰企业智能体、主动式智能座舱、具身智能与多模态交互。">
+<meta name="theme-color" content="#faf9f6">
+<meta property="og:title" content="Zilong Pan · 潘子龙">
+<meta property="og:description" content="从模型评测到智能座舱，探索 AI 如何进入真实世界。">
+<meta property="og:image" content="https://zilo-pan.github.io/assets/valley.webp">
+<link rel="icon" href="assets/zilo.svg">
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="projects.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M10 3Q9 11 2 12q7 1 8 9 1-8 8-9-7-1-8-9ZM19 2v6m-3-3h6"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.03 1.79 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.11-.12-.3-.51-1.48.11-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.77.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.43-5.3 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M5 8a8 8 0 0 1 14-1l2 3m0-6v6h-6M3 14l2 3a8 8 0 0 0 14-1M3 20v-6h6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+</defs></svg>
+<header>
+<div class="wrap navbar"><a href="#home" class="brand" aria-label="ZILO 主页"><img src="assets/zilo.svg" alt="">ZILO</a>
+<nav id="nav"><a href="#home" aria-current="location">首页</a><a href="#works">精选项目</a><a href="#experience">工作经历</a><a href="#about">关于我</a></nav>
+<div class="tools">
+<a class="github" href="https://github.com/ZILO-Pan" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#git"/></svg></a>
+<a class="pdf" href="resume.pdf" target="_blank" rel="noopener">个人简历 <svg class="ne"><use href="#arrow"/></svg></a>
+<button id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></div>
+</header>
+<main>
+<section id="home">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap intro">
+<div class="identity">
+<div class="kicker"><i></i> 潘子龙 <span>/</span> <small>AI PRODUCT MANAGER</small></div>
+<h1><span class="name">Zilong Pan</span><span>.</span></h1>
+<p class="slogan">懂用户、懂战略、懂工程，<span>更懂模型的交叉型 AI 产品经理</span></p>
+<p class="current">现于<a href="#experience">字节跳动</a>负责 Agent 与模型评测，<span>关注 AI 在物理世界中的表现。</span></p>
+<div class="tags" aria-label="按方向查看项目"></div>
+<form class="ask" role="search">
+<svg><use href="#chat"/></svg>
+<input name="q" placeholder="问问 Zilo，了解我的经历…" aria-label="搜索公开简历与项目" autocomplete="off" maxlength="150">
+<kbd>⌘ K</kbd><button aria-label="打开简历问答"><svg class="up"><use href="#arrow"/></svg></button>
+</form>
+<div class="try"><span>试试</span><button data-q="你在字节做什么？">字节的评测工作 ↗</button><button data-q="介绍一下智能座舱">智能座舱怎么做的？↗</button></div>
+</div>
+<div class="lanyard">
+<div class="tether" aria-hidden="true"><div class="strap"><b>+　ZILO　+　ZILO　+　ZILO　+　ZILO</b></div>
+<svg class="clip" viewBox="0 0 64 100">
+<defs>
+<linearGradient id="steel"><stop stop-color="#383938"/><stop offset=".12" stop-color="#e2e2e1"/><stop offset=".25" stop-color="#797875"/><stop offset=".45" stop-color="#f9f9f7"/><stop offset=".56" stop-color="#94938f"/><stop offset=".76" stop-color="#484744"/><stop offset=".9" stop-color="#d4d4d2"/><stop offset="1" stop-color="#73736f"/></linearGradient>
+</defs>
+<g fill="none" stroke="url(#steel)" stroke-width="6">
+<path d="M7 8h50q5 0 3 8Q54 40 32 40T4 16Q2 8 7 8Z"/>
+<path d="M32 40v15c0 10-11 11-11 24 0 20 22 20 22 0V64c0-6-4-7-6-6l-9 17"/>
+</g><rect x="24" y="37" width="16" height="18" rx="3" fill="url(#steel)"/><rect x="23" y="49" width="18" height="5" rx="2" fill="url(#steel)"/>
+</svg></div>
+<button id="badge" aria-label="翻转个人工牌，也可以拖动" aria-pressed="false"><span class="flip">
+<span class="face front">
+<span class="picture"><img src="assets/valley.webp" alt="山谷上空的轨道环与橙衣探索者" fetchpriority="high" draggable="false"><span class="edition">ZP – 01</span>
+<span class="badge-title">ZILO<span aria-hidden="true"></span></span></span>
+<span class="badge-foot"><span><b>Zilong Pan</b><small>AI PRODUCT MANAGER</small></span><span class="bars"></span></span>
+</span>
+<span class="face back"><img src="assets/zilo.svg" alt=""><b>潘子龙</b><small>ZILONG PAN / PORTFOLIO</small><span>华南理工大学 · 信息与交互设计<br>字节跳动 · Agent 与模型评测</span><img class="qr" src="assets/qr.svg" alt="个人网站二维码"><small>ZILO-PAN.GITHUB.IO</small></span>
+</span></button>
+<div class="card-tools"><button id="prev" aria-label="上一张卡面"><svg class="left"><use href="#arrow"/></svg></button><button id="turn"><svg><use href="#rotate"/></svg>点击翻面 · 拖动工牌</button><button id="next" aria-label="下一张卡面"><svg><use href="#arrow"/></svg></button></div>
+</div>
+<a class="scroll" href="#works"><svg class="down"><use href="#arrow"/></svg> SCROLL TO EXPLORE</a>
+</div></section>
+<section id="works" class="wrap block">
+<div class="sectop"><h2>精选项目 <sup>08</sup></h2><div class="view"><button aria-label="画廊视图" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button><button aria-label="列表视图" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></div>
+<div class="filters" aria-label="项目分类"></div>
+<div id="grid"></div>
+<noscript><p>项目检索需要 JavaScript。<a href="resume.pdf">阅读五页完整简历 ↗</a></p></noscript>
+</section>
+<section class="wrap block" id="experience"><h2>工作经历 <small>EXPERIENCE</small></h2>
+<div id="timeline">
+<details open><summary><time>2026.07 — 至今</time><div><h3>字节跳动</h3><p>AI Data &amp; Safety · Agent 与模型评测</p></div></summary>
+<div class="more"><p>我和 Seed Model 团队协作，把通用模型在真实任务中的表现拆成可评估的能力。我的工作以工业制造为主，也覆盖通用与个人 Agent、科学实验和预训练数据。</p>
+<h4>如何比较不同版本的模型？</h4><p>我主导两代 Agent 能力分类体系与题库映射，制定难度比较与打标规范。基于 Harbor 组织任务环境，结合自动校验与执行轨迹，定位模型在哪一步出错。我也参与过度推理、幻觉以及游戏开发和 Coding-to-Video 等多模态评测。</p>
+<h4>如何稳定地交付高难任务？</h4><p>我探索用多 Agent 配合专家审核完成题目合成、加难和质检，自建三套在线质检工作台。针对供应商与行业专家，把重复出现的质量问题写进出题、环境验收与试标标准。</p>
+<a href="#project/physical">工业制造与具身智能 ↗</a><a href="#project/research">科学评测与数据建设 ↗</a></div></details>
+<details><summary><time>2026.01 — 2026.07</time><div><h3>梅赛德斯-奔驰（中国）总部</h3><p>GRC 总裁办公室 · AI Agent 工程实习生</p></div></summary>
+<div class="more"><p>我和采购、财务及 IT 架构师梳理业务规则，作为 POC 第一开发，完成采购财务合规多 Agent 系统的原型交付。同时参与模型、企业本体与自动化方案的评估，比较技术成熟度、接入成本和业务适配度。</p>
+<h4>流程理解与企业协作</h4><p>把 BPMN 流程图解析为结构化关系，结合 Claude、Signavio REST API、MCP 与知识库，对比本地需求与总部流程。用 Copilot Studio 接入 SAP 文档和 SharePoint，为 30 多名员工提供知识检索。另独立开发单据核验工具，参与 SAP 自动化测试与内部 AI 培训。</p>
+<h4>车内场景研究</h4><p>参与本地化 ADAS 需求定义，通过访谈提炼驾驶场景中的多模态交互需求，形成用户故事、功能边界和验收指标。</p>
+<a href="#project/enterprise">查看多 Agent 合规系统 ↗</a></div></details>
+<details><summary><time>2025.05 — 2025.09</time><div><h3>清华大学未来实验室</h3><p>人机交互组 · 多模态交互研究实习生</p></div></summary>
+<div class="more"><p>在探月工程课题中，独立完成月面太阳能充电基站与网络的概念设计，研究如何用手势、脑电等输入完成人机协作。在 Meta Quest 与 HTC Vive 上开发手势识别和多模态意图理解方案。参与专著编撰，负责第三届 AI 与 HCI 国际会议官网设计开发。</p><a href="#project/lunar">查看月面交互研究 ↗</a></div></details>
+<details><summary><time>2025</time><div><h3>WalkingRobot 工作室</h3><p>AI / 科创方向特聘技术导师</p></div></summary>
+<div class="more"><p>在广州辅导中学生完成科技创新大赛与黑客松项目，把 AI 和多模态技术转化为学生可以亲手验证的原型。2025 年工作室团队累计产出 15 个全国奖项和 160 余件省级一等奖学员作品。</p></div></details>
+</div></section>
+<section class="wrap block" id="about"><h2>关于我 <small>ABOUT</small></h2>
+<div class="bio"><div><h3>我从交互设计走向了模型评测。</h3>
+<p>做座舱时，我想知道，驾驶员只说一句“有点热”，助手能不能理解他想做什么，又不打断驾驶？到了企业里，我关心的是，Agent 给出一条判断，使用它的人能不能找到证据？</p>
+<p>现在我在字节跳动做模型评测。面对一个没有唯一正确答案的工程任务，我要把这些问题变成能复现的场景、能检查的结果，以及不同人能一致使用的评价标准。</p></div>
+<div class="edu"><small>EDUCATION　/　2022.09 — 2026.06</small><h3>华南理工大学</h3><p>信息与交互设计 · 本科</p><p>主修人机交互、用户研究与心理学、计算机视觉、深度学习、嵌入式开发与虚拟现实等课程。</p></div></div>
+<details><summary>专业技能与工具</summary><div class="more"><p><b>评测与数据　</b>能力分类、Benchmark 构建、评分标准、人机一致率、Bad Case 归因、版本回归与验收</p><p><b>模型与 Agent　</b>PyTorch、Harbor、RAG、MCP、Function Calling、LangChain、Dify、火山方舟、Copilot Studio</p><p><b>仿真与硬件　</b>CARLA、ROS、Unity、Unreal Engine、Three.js、OpenXR、EEG、嵌入式控制</p><p><b>产品与研发　</b>用户研究、PRD、Figma、Axure、Python、C/C++、C#、Kotlin、JavaScript、FastAPI、WebSocket</p></div></details>
+<details><summary>论文与获奖</summary><div class="more"><p>田水成、宁世强、田方圆、陈雷、潘子龙、李红霞（2025）．基于 PT-MA 理论的未遂事件报告管理三方演化博弈分析．《管理与决策经济学》。</p><p>2025　广汽丰田全国汽车设计大赛 · 全国总冠军<br>2025　数字媒体科技作品竞赛 · 全国三等奖<br>2025　未来设计师全国数字艺术设计大赛 · 省级二等奖<br>2024　iGEM 国际基因工程机器大赛 · 全球铜奖<br>2024　中国国际大学生创新大赛 · 校赛银奖</p></div></details>
+</section>
+</main>
+<footer><div class="wrap"><h2>保持联系<span>.</span></h2><div class="contacts"><a href="mailto:2052332756@qq.com"><svg><use href="#mail"/></svg>2052332756@qq.com</a><a href="https://github.com/ZILO-Pan"><svg><use href="#git"/></svg>GitHub</a><a href="resume.pdf" download="潘子龙_简历_完整版_v4.pdf"><svg><use href="#download"/></svg>下载简历 PDF</a></div>
+<div class="end"><small>© 2026 ZILONG PAN</small><a href="#home">回到顶部 ↑</a></div></div></footer>
+<button class="ask-float" aria-label="打开简历问答" hidden><svg><use href="#chat"/></svg></button>
+<dialog id="case" aria-labelledby="case-name"><button class="close" aria-label="关闭项目"><svg><use href="#cross"/></svg></button><article></article></dialog>
+<dialog id="search" aria-label="简历问答"><div class="chat-head"><img src="assets/zilo.svg" alt="">问问 Zilo <small>本地简历检索</small><button class="close" aria-label="关闭问答"><svg><use href="#cross"/></svg></button></div>
+<div class="conversation" aria-live="polite"></div>
+<form class="ask"><input name="q" maxlength="150" aria-label="输入简历问题" placeholder="输入公司、项目或技能…" autocomplete="off"><button aria-label="查询"><svg class="up"><use href="#arrow"/></svg></button></form>
+</dialog>
+</body></html>
