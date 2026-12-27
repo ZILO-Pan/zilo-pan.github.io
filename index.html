@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>潘子龙 Zilong Pan — AI 产品与交互设计</title>
 <meta name="description" content="潘子龙的个人作品与简历。字节跳动 Agent 与模型评测、奔驰企业智能体、主动式智能座舱、具身智能与多模态交互。">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#07111d">
 <meta property="og:title" content="Zilong Pan · 潘子龙">
 <meta property="og:description" content="从模型评测到智能座舱，探索 AI 如何进入真实世界。">
-<meta property="og:image" content="https://zilo-pan.github.io/assets/valley.webp">
+<meta property="og:image" content="https://zilo-pan.github.io/assets/alpine.webp">
 <link rel="icon" href="assets/zilo.svg">
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="projects.js?v=2"></script>
-<script defer src="app.js?v=2"></script>
-</head>
+<script defer src="app.js?v=3"></script>
+<script defer src="scenes.js?v=3"></script>
+<noscript><style>#home{height:100svh}.deck,.film-link,.ask-launch,.view{display:none!important}</style></noscript></head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
@@ -24,55 +25,83 @@
 <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 <symbol id="rotate" viewBox="0 0 24 24"><path d="M5 8a8 8 0 0 1 14-1l2 3m0-6v6h-6M3 14l2 3a8 8 0 0 0 14-1M3 20v-6h6"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.7q0-1.6 1.6-.8l12 7.2q1.5.9 0 1.8l-12 7.2q-1.6.8-1.6-.8Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.8" stroke-linecap="butt" d="M8 5v14M16 5v14"/></symbol>
 </defs></svg>
-<header>
-<div class="wrap navbar"><a href="#home" class="brand" aria-label="ZILO 主页"><img src="assets/zilo.svg" alt="">ZILO</a>
-<nav id="nav"><a href="#home" aria-current="location">首页</a><a href="#works">精选项目</a><a href="#experience">工作经历</a><a href="#about">关于我</a></nav>
-<div class="tools">
-<a class="github" href="https://github.com/ZILO-Pan" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#git"/></svg></a>
-<a class="pdf" href="resume.pdf" target="_blank" rel="noopener">个人简历 <svg class="ne"><use href="#arrow"/></svg></a>
-<button id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></div>
+<header id="mast">
+ <div class="wide navbar">
+  <a href="#home" class="brand" aria-label="ZILO 主页"><img src="assets/zilo.svg" width="30" height="30" alt="">ZILO</a>
+  <nav id="nav" aria-label="主导航">
+   <a href="#home" aria-current="location">首页</a><a href="#works">精选项目</a><a href="#experience">工作经历</a><a href="#about">关于我</a>
+  </nav>
+  <div class="tools">
+   <button class="ask-launch" data-ask aria-label="问问 Zilo"><svg><use href="#chat"/></svg><span>问问 Zilo</span></button>
+   <a class="github" href="https://github.com/ZILO-Pan" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#git"/></svg></a>
+   <a class="pdf" href="resume.pdf" target="_blank" rel="noopener">个人简历 <svg class="ne"><use href="#arrow"/></svg></a>
+   <button id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
+ </div>
 </header>
 <main>
-<section id="home">
-<canvas id="field" aria-hidden="true"></canvas>
-<div class="wrap intro">
-<div class="identity">
-<div class="kicker"><i></i> 潘子龙 <span>/</span> <small>AI PRODUCT MANAGER</small></div>
-<h1><span class="name">Zilong Pan</span><span>.</span></h1>
-<p class="slogan">懂用户、懂战略、懂工程，<span>更懂模型的交叉型 AI 产品经理</span></p>
-<p class="current">现于<a href="#experience">字节跳动</a>负责 Agent 与模型评测，<span>关注 AI 在物理世界中的表现。</span></p>
-<div class="tags" aria-label="按方向查看项目"></div>
-<form class="ask" role="search">
-<svg><use href="#chat"/></svg>
-<input name="q" placeholder="问问 Zilo，了解我的经历…" aria-label="搜索公开简历与项目" autocomplete="off" maxlength="150">
-<kbd>⌘ K</kbd><button aria-label="打开简历问答"><svg class="up"><use href="#arrow"/></svg></button>
-</form>
-<div class="try"><span>试试</span><button data-q="你在字节做什么？">字节的评测工作 ↗</button><button data-q="介绍一下智能座舱">智能座舱怎么做的？↗</button></div>
-</div>
-<div class="lanyard">
-<div class="tether" aria-hidden="true"><div class="strap"><b>+　ZILO　+　ZILO　+　ZILO　+　ZILO</b></div>
-<svg class="clip" viewBox="0 0 64 100">
-<defs>
-<linearGradient id="steel"><stop stop-color="#383938"/><stop offset=".12" stop-color="#e2e2e1"/><stop offset=".25" stop-color="#797875"/><stop offset=".45" stop-color="#f9f9f7"/><stop offset=".56" stop-color="#94938f"/><stop offset=".76" stop-color="#484744"/><stop offset=".9" stop-color="#d4d4d2"/><stop offset="1" stop-color="#73736f"/></linearGradient>
-</defs>
-<g fill="none" stroke="url(#steel)" stroke-width="6">
-<path d="M7 8h50q5 0 3 8Q54 40 32 40T4 16Q2 8 7 8Z"/>
-<path d="M32 40v15c0 10-11 11-11 24 0 20 22 20 22 0V64c0-6-4-7-6-6l-9 17"/>
-</g><rect x="24" y="37" width="16" height="18" rx="3" fill="url(#steel)"/><rect x="23" y="49" width="18" height="5" rx="2" fill="url(#steel)"/>
-</svg></div>
-<button id="badge" aria-label="翻转个人工牌，也可以拖动" aria-pressed="false"><span class="flip">
-<span class="face front">
-<span class="picture"><img src="assets/valley.webp" alt="山谷上空的轨道环与橙衣探索者" fetchpriority="high" draggable="false"><span class="edition">ZP – 01</span>
-<span class="badge-title">ZILO<span aria-hidden="true"></span></span></span>
-<span class="badge-foot"><span><b>Zilong Pan</b><small>AI PRODUCT MANAGER</small></span><span class="bars"></span></span>
-</span>
-<span class="face back"><img src="assets/zilo.svg" alt=""><b>潘子龙</b><small>ZILONG PAN / PORTFOLIO</small><span>华南理工大学 · 信息与交互设计<br>字节跳动 · Agent 与模型评测</span><img class="qr" src="assets/qr.svg" alt="个人网站二维码"><small>ZILO-PAN.GITHUB.IO</small></span>
-</span></button>
-<div class="card-tools"><button id="prev" aria-label="上一张卡面"><svg class="left"><use href="#arrow"/></svg></button><button id="turn"><svg><use href="#rotate"/></svg>点击翻面 · 拖动工牌</button><button id="next" aria-label="下一张卡面"><svg><use href="#arrow"/></svg></button></div>
-</div>
-<a class="scroll" href="#works"><svg class="down"><use href="#arrow"/></svg> SCROLL TO EXPLORE</a>
-</div></section>
+<section id="home" aria-label="个人主页">
+ <div class="stage">
+  <div class="scenery" aria-hidden="true">
+   <img id="alpine" fetchpriority="high" src="assets/alpine.webp" alt="" width="1672" height="941">
+   <div class="backplate"></div>
+   <canvas id="space"></canvas>
+  </div>
+  <div class="wide stage-body">
+   <div class="chapter intro">
+    <div class="kicker"><i></i> 潘子龙 <span></span> <small>AI PRODUCT MANAGER</small></div>
+    <h1>Zilong Pan</h1>
+    <p>在字节跳动做 Agent 与模型评测，<br>探索 AI 如何在真实世界中完成任务。</p>
+    <div class="actions"><a class="primary" href="#works">浏览项目 <svg class="down"><use href="#arrow"/></svg></a>
+    <button class="film-link" data-film><svg><use href="#play"/></svg> 作品短片 <small>00:16</small></button></div>
+   </div>
+   <div class="chapter" hidden>
+    <div class="kicker"><i></i> 清华大学未来实验室 <span></span> <small>2025.05 — 09</small></div>
+    <h2>月面人机协作</h2>
+    <p>在月面作业时，人和设备如何确认彼此的意图？<br>我设计了月面能源基站，在 VR 中验证手势交互。</p>
+    <div class="actions"><a class="primary" href="#project/lunar">月面交互研究 <svg class="ne"><use href="#arrow"/></svg></a></div>
+   </div>
+   <div class="chapter" hidden>
+    <div class="kicker"><i></i> 华南理工大学 <span></span> <small>2026.02 — 06</small></div>
+    <h2>主动式智能座舱</h2>
+    <p>当驾驶员说「我要赶飞机」，座舱能做什么？<br>我把语音、路况和方向盘接进同一套仿真系统。</p>
+    <div class="actions"><a class="primary" href="#project/cabin">Active Cabin OS <svg class="ne"><use href="#arrow"/></svg></a>
+    <button class="film-link" data-film><svg><use href="#play"/></svg> 作品短片</button></div>
+   </div>
+   <div class="chapter" hidden>
+    <div class="kicker"><i></i> 梅赛德斯-奔驰 <span></span> <small>2026.01 — 07</small></div>
+    <h2>企业智能体</h2>
+    <p>一条合规判断，能否追溯到具体的单据和规则？<br>我用多个 Agent 协作核验采购与财务数据。</p>
+    <div class="actions"><a class="primary" href="#project/enterprise">查看奔驰项目 <svg class="ne"><use href="#arrow"/></svg></a></div>
+   </div>
+   <div class="chapter" hidden>
+    <div class="kicker"><i></i> 字节跳动 <span></span> <small>2026.07 — NOW</small></div>
+    <h2>Agent 与模型评测</h2>
+    <p>同一个工程任务，可能有许多条正确路径。<br>我从执行轨迹和最终结果判断模型的能力。</p>
+    <div class="actions"><a class="primary" href="#project/physical">工业与具身评测 <svg class="ne"><use href="#arrow"/></svg></a>
+    <a class="film-link" href="#project/research">AI for Science <svg class="ne"><use href="#arrow"/></svg></a></div>
+   </div>
+  </div>
+  <div class="wide deck">
+   <div class="steps" role="group" aria-label="切换场景">
+    <button data-step="0" aria-label="序章" aria-current="step"><b>01</b> 序章</button>
+    <button data-step="1" aria-label="月面交互"><b>02</b> 月面交互</button>
+    <button data-step="2" aria-label="智能座舱"><b>03</b> 智能座舱</button>
+    <button data-step="3" aria-label="企业智能体"><b>04</b> 企业智能体</button>
+    <button data-step="4" aria-label="模型评测"><b>05</b> 模型评测</button>
+   </div>
+   <button class="scroll-cue" aria-label="向下浏览下一幕"><svg><use href="#arrow"/></svg><span>向下滚动</span></button>
+   <div class="transport">
+    <button id="motion" aria-label="暂停动效"><svg><use href="#pause"/></svg></button>
+    <button id="prev" aria-label="上一幕"><svg class="left"><use href="#arrow"/></svg></button>
+    <button id="next" aria-label="下一幕"><svg><use href="#arrow"/></svg></button>
+   </div>
+  </div>
+ </div>
+</section>
 <section id="works" class="wrap block">
 <div class="sectop"><h2>精选项目 <sup>08</sup></h2><div class="view"><button aria-label="画廊视图" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button><button aria-label="列表视图" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></div>
 <div class="filters" aria-label="项目分类"></div>
@@ -106,10 +135,11 @@
 </section>
 </main>
 <footer><div class="wrap"><h2>保持联系<span>.</span></h2><div class="contacts"><a href="mailto:2052332756@qq.com"><svg><use href="#mail"/></svg>2052332756@qq.com</a><a href="https://github.com/ZILO-Pan"><svg><use href="#git"/></svg>GitHub</a><a href="resume.pdf" download="潘子龙_简历_完整版_v4.pdf"><svg><use href="#download"/></svg>下载简历 PDF</a></div>
-<div class="end"><small>© 2026 ZILONG PAN</small><a href="#home">回到顶部 ↑</a></div></div></footer>
-<button class="ask-float" aria-label="打开简历问答" hidden><svg><use href="#chat"/></svg></button>
-<dialog id="case" aria-labelledby="case-name"><button class="close" aria-label="关闭项目"><svg><use href="#cross"/></svg></button><article></article></dialog>
-<dialog id="search" aria-label="简历问答"><div class="chat-head"><img src="assets/zilo.svg" alt="">问问 Zilo <small>本地简历检索</small><button class="close" aria-label="关闭问答"><svg><use href="#cross"/></svg></button></div>
+<div class="end"><small>© 2026 ZILONG PAN</small><span>首页汽车与项目插画为概念视觉，实拍另有标注。</span><a href="#home">回到顶部 ↑</a></div></div></footer>
+<button data-ask class="ask-float" aria-label="打开简历问答" hidden><svg><use href="#chat"/></svg></button>
+<dialog id="case" aria-labelledby="case-name"><div class="case-top"><div class="wrap"><button class="close" aria-label="返回上一页"><svg class="left"><use href="#arrow"/></svg> 返回</button><a href="resume.pdf" target="_blank" rel="noopener">个人简历 <svg class="ne"><use href="#arrow"/></svg></a></div></div><article></article></dialog>
+<dialog id="film" aria-label="Active Cabin OS 作品短片"><button class="close" aria-label="关闭短片"><svg><use href="#cross"/></svg></button><video playsinline controls muted preload="none" aria-label="座舱项目图片与动画短片，静音"></video></dialog>
+<dialog id="search" aria-label="简历问答"><div class="chat-head"><img src="assets/zilo.svg" alt="">问问 Zilo <small>本地简历检索</small><kbd>⌘ K</kbd><button class="close" aria-label="关闭问答"><svg><use href="#cross"/></svg></button></div>
 <div class="conversation" aria-live="polite"></div>
 <form class="ask"><input name="q" maxlength="150" aria-label="输入简历问题" placeholder="输入公司、项目或技能…" autocomplete="off"><button aria-label="查询"><svg class="up"><use href="#arrow"/></svg></button></form>
 </dialog>

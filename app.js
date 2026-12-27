@@ -4,21 +4,11 @@ const $$ = (s,el=document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const svg = (id, cls='') => '<svg class="'+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const num = n => String(n).padStart(2,'0');
-const icons = [
- '<path d="M3 3v18h18M7 16v-5m5 5V5m5 11V9"/>',
- '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>',
- '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
- '<path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/>',
- '<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 7V3m-4 9v3m8-3v3"/>',
- '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/>',
- '<path d="M2 10v4m5-8v12m5-15v18m5-14v10m5-7v4"/>'
-];
 const grid = $('#grid');
 const indexOfWork = w => num(works.indexOf(w)+1);
 const titleLink = w => '#project/'+w.id;
 let activeTag = -1;
 const filters = $('.filters');
-$('.tags').innerHTML=topics.map((t,i)=>'<button data-tag="'+i+'" title="查看相关项目"><svg viewBox="0 0 24 24">'+icons[i]+'</svg>'+t+'</button>').join('');
 filters.innerHTML=['全部',...topics].map((t,i)=>'<button data-tag="'+(i-1)+'">'+t+'</button>').join('');
 function renderWorks(i){
  activeTag=i;
@@ -27,7 +17,7 @@ function renderWorks(i){
  $('#works sup').textContent=num(visible.length);
  grid.innerHTML=visible.map(w=>`
  <a class="work" href="${titleLink(w)}">
- <div class="art"><img loading="lazy" src="assets/${w.art}.webp" alt=""><small>${indexOfWork(w)} / 08</small></div>
+ <div class="art"><img loading="lazy" src="assets/${w.id==='cabin'?'display':w.art}.webp" alt=""><small>${indexOfWork(w)} / 08</small></div>
  <div class="desc"><div><small>${w.org}</small><h3>${w.title}</h3><p>${w.summary}</p></div>${svg('arrow','ne')}</div>
  </a>`).join('');
  $$('.art').forEach(el=>el.addEventListener('pointerenter',effect));
@@ -35,7 +25,7 @@ function renderWorks(i){
 renderWorks(-1);
 $$('[data-tag]').forEach(b=>b.onclick=()=>{
  renderWorks(+b.dataset.tag);
- if(b.closest('.tags')) $('#works').scrollIntoView();
+ 
 });
 $$('.view button').forEach((b,i)=>b.onclick=()=>{
  grid.classList.toggle('list',!!i);
@@ -64,21 +54,41 @@ function effect(e){
 
 // The address of a project is shareable. Back restores the previous place.
 const project=$('#case'),search=$('#search');
+function caseMedia(w){
+ if(w.id==='cabin')return `<figure class="case-cover"><video controls playsinline muted preload="metadata" src="assets/cabin-film.mp4" poster="assets/display.webp" aria-label="Active Cabin OS 静音短片"></video><figcaption>Active Cabin OS　/　项目原型、HMI 设计与现场照片剪辑 · 00:16</figcaption></figure>`;
+ return `<figure class="case-cover"><img src="assets/${w.art}.webp" alt="${w.title}概念插画"><figcaption>AI 概念插画 · 非项目实拍</figcaption></figure>`;
+}
 function openProject(w){
  if(search.open)search.close();
+ document.title=w.title+' — 潘子龙 Zilong Pan';
  const pool=works.filter(a=>activeTag===-1||a.tags.includes(activeTag));
- const next=pool.length>1&&pool.includes(w)?pool[(pool.indexOf(w)+1)%pool.length]:works[(works.indexOf(w)+1)%works.length];
+ const list=pool.length>1&&pool.includes(w)?pool:works;
+ const next=list[(list.indexOf(w)+1)%list.length];
  $('article',project).innerHTML=`
- <figure><img src="assets/${w.art}.webp" alt="${w.title}概念插画"><figcaption>AI 概念插画 · 非项目实拍</figcaption></figure>
- <section><small>${w.org}　/　${w.date}</small><h2 id="case-name">${w.title}</h2>
- <b>${w.role}</b><p class="lead">${w.lead}</p>
+ <div class="case-intro"><div class="byline"><span>${w.org}</span><span>${w.date}</span></div>
+ <h2 id="case-name">${w.title}</h2><p>${w.summary}</p><small>${w.role}</small></div>
+ ${caseMedia(w)}
+ <section class="case-body"><p class="lead">${w.lead}</p>
  <div class="facts">${w.facts.split(',').map(pair=>{const [v,label]=pair.split('|');return '<div><b>'+v+'</b><span>'+label+'</span></div>'}).join('')}</div>
  ${w.sections.map(([t,p])=>'<h3>'+t+'</h3><p>'+p+'</p>').join('')}
+ ${w.id==='cabin'?'<div class="gallery">'+[['display','三联屏交互界面设计'],['prototype','座舱硬件原型 · 实拍'],['driver','方向盘与仿真环境 · 体验现场']].map(([img,caption])=>'<figure><img loading="lazy" src="assets/'+img+'.webp" alt="'+caption+'"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>':''}
  ${w.url?'<a class="external" target="_blank" rel="noopener" href="'+w.url+'">在 GitHub 查看开源项目 ↗</a>':''}
- <a class="next-case" href="${titleLink(next)}">下一个项目 · ${next.title} ${svg('arrow')}</a></section>`;
+ <a class="next-case" href="${titleLink(next)}"><small>下一个项目</small>${next.title} ${svg('arrow')}</a></section>`;
  if(!project.open)project.showModal();
- project.scrollTop=0;
+ project.scrollTo({top:0,behavior:'instant'});
 }
+const homeTitle=document.title;
+project.addEventListener('close',()=>{
+ document.title=homeTitle;
+ $('video',project)?.pause();
+});
+const film=$('#film');
+$$('[data-film]').forEach(el=>el.onclick=()=>{
+ const video=$('video',film);
+ if(!video.hasAttribute('src'))video.src='assets/cabin-film.mp4';
+ film.showModal();video.currentTime=0;video.play().catch(()=>{});
+});
+film.onclose=()=>$('video',film).pause();
 function route(){
  const w=works.find(a=>titleLink(a)===location.hash);
  if(w)openProject(w);
@@ -100,7 +110,7 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('hashchange',route);
 route();
-for(const d of [search,project]){
+for(const d of [search,project,film]){
  const exit=d===project?closeCase:()=>d.close();
  $('.close',d).onclick=exit;
  d.oncancel=e=>{e.preventDefault();exit()};
@@ -120,9 +130,11 @@ const navLinks=$$('nav a');
 function navState(){
  const here=navLinks.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.36).pop()||navLinks[0];
  navLinks.forEach(a=>a===here?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
- $('.ask-float').hidden=$('.identity').getBoundingClientRect().bottom>80||$('footer').getBoundingClientRect().top<innerHeight-25;
+ const atHome=$('#home').getBoundingClientRect().bottom>$('#mast').offsetHeight*.62;
+ $('#mast').classList.toggle('paper',!atHome);
+ $('.ask-float').hidden=atHome||$('footer').getBoundingClientRect().top<innerHeight-25;
 }
-addEventListener('scroll',navState,{passive:true});navState();
+addEventListener('resize',navState);addEventListener('scroll',navState,{passive:true});navState();
 
 // Local résumé retrieval; no network, no conversation storage.
 const conversation=$('.conversation');
@@ -197,125 +209,10 @@ function ask(raw){
 }
 $$('form.ask').forEach(f=>f.onsubmit=e=>{e.preventDefault();const field=$('input',f),raw=field.value.trim();field.value='';ask(raw)});
 $$('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
-$('.ask-float').onclick=begin;
+$$('[data-ask]').forEach(el=>el.onclick=begin);
 if(!/Mac|iPhone|iPad/.test(navigator.platform))$('kbd').textContent='Ctrl K';
 addEventListener('keydown',e=>{
  if(e.key==='Escape')showMenu(false);
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!project.open){e.preventDefault();begin()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!project.open&&!film.open){e.preventDefault();begin()}
 });
 
-// Badge is suspended by the eyelet; the strap tracks the same moving point.
-const badge=$('#badge'), rig=$('.lanyard');
-function flip(){
- const state=badge.getAttribute('aria-pressed')!=='true';
- badge.setAttribute('aria-pressed',state);
- $('#turn').innerHTML=svg('rotate')+(state?'返回正面':'点击翻面 · 拖动工牌');
-}
-$('#turn').onclick=flip;
-let isDrag=false,hold=null,x=0,y=0,angle=8,vx=0,vy=0,va=0,raf;
-const limit=(a,v,b)=>Math.min(b,Math.max(a,v));
-function pose(){
- rig.style.setProperty('--x',x+'px');rig.style.setProperty('--y',y+'px');
- rig.style.setProperty('--tilt',angle+'deg');
- rig.style.setProperty('--lean',Math.atan2(42-x,Math.max(38,rig.offsetHeight*.5-badge.offsetHeight*.42+y))*180/Math.PI+'deg');
-}
-function relax(){
- if(hold)return;
- vx=(vx-x*.06)*.82;vy=(vy-y*.09)*.78;va=(va+(8-angle)*.055)*.88;
- x+=vx;y+=vy;angle+=va;
- if(reduced.matches||Math.abs(vx)+Math.abs(vy)+Math.abs(va)+Math.abs(x)+Math.abs(y)+Math.abs(angle-8)<.05){x=y=vx=vy=va=0;angle=8;pose();return}
- pose();raf=requestAnimationFrame(relax);
-}
-badge.onpointerdown=e=>{
- if(!e.isPrimary||e.button!==0)return;
- cancelAnimationFrame(raf);badge.setPointerCapture(e.pointerId);
- isDrag=false;hold={x:e.clientX-x,y:e.clientY-y,ox:e.clientX,oy:e.clientY};
-};
-badge.onpointermove=e=>{
- if(!hold||!e.isPrimary)return;
- if(!isDrag&&Math.hypot(e.clientX-hold.ox,e.clientY-hold.oy)<5)return;
- isDrag=true;
- const bound=Math.min(145,rig.offsetWidth*.28);
- x=limit(-bound,e.clientX-hold.x,bound);y=limit(-rig.offsetHeight*.078,e.clientY-hold.y,rig.offsetHeight*.11);
- angle=8-x*.12;pose();
-};
-badge.onlostpointercapture=()=>{hold=null;relax()};
-badge.onclick=e=>{if(!isDrag||e.detail===0)flip();isDrag=false};
-const landscapes=[['valley','山谷上空的轨道环与橙衣探索者'],['rail','穿过日落城市的列车'],['orbit','月面基地与地球']];
-let sceneIndex=0;
-function scene(dir){
- sceneIndex=(sceneIndex+dir+3)%3;
- const [file,alt]=landscapes[sceneIndex], img=$('.picture img');
- img.src='assets/'+file+'.webp';img.alt=alt;$('.edition').textContent='ZP – '+num(sceneIndex+1);
- if(badge.getAttribute('aria-pressed')==='true')flip();
- if(!reduced.matches){cancelAnimationFrame(raf);va=dir*1.6;relax()}
-}
-$('#next').onclick=()=>scene(1);$('#prev').onclick=()=>scene(-1);
-addEventListener('resize',pose);
-angle=reduced.matches?8:-10;relax();
-
-// A quiet, pointer-responsive topography of glyphs. No animated loading gate.
-const field=$('#field'),ctx=field.getContext('2d');
-let fieldW,fieldH,mouseX=-500,mouseY=-500,clock=0,visible=true,prev=0;
-function sizeField(){
- fieldW=field.clientWidth;fieldH=field.clientHeight;
- const dpr=Math.min(2,devicePixelRatio);
- field.width=fieldW*dpr;field.height=fieldH*dpr;ctx.scale(dpr,dpr);ctx.font='10px monospace';
-}
-function paint(t){
- ctx.clearRect(0,0,fieldW,fieldH);
- for(let i=-1;i<fieldW/8;i++){
-  const u=i*8/fieldW;
-  const height=fieldH*(.85+.086*Math.sin(u*10+t)+.068*Math.sin(u*19+t*.3)-.28*u*u);
-  for(let j=0;j<fieldH/12+1;j++){
-   const x=i*8,y=j*12;
-   const diff=y-height,dist=Math.hypot(mouseX-x,mouseY-y);
-   const glow=Math.max(0,1-dist/124);
-   const v=Math.max(0,1-Math.abs(diff)/105);
-   const z=Math.max(0,1-Math.abs(diff+Math.sin(u*11+t)*54+20)/70);
-   const noise=.5+.5*Math.sin(i*341+j*1212);
-   const level=v*.18+z*.081+glow*.42;
-   if(level<.025)continue;
-   ctx.fillStyle=glow>.2||u>.77?'#ee6024':'#5a5e56';
-   ctx.globalAlpha=level*(.3+.7*noise);
-   ctx.fillText('.:+=xo@'[Math.floor((v+z+glow)*2.08*noise)],x,y-glow*13);
-  }
- }
- ctx.globalAlpha=1;
-}
-function tick(t){
- if(!visible||reduced.matches)return;
- if(t-prev>75){prev=t;paint(clock+=.019)}
- requestAnimationFrame(tick);
-}
-function resetField(){sizeField();paint(clock)}
-resetField();addEventListener('resize',resetField);
-new IntersectionObserver(([e])=>{
- visible=e.isIntersecting;if(visible)requestAnimationFrame(tick);
-}).observe($('#home'));
-reduced.addEventListener('change',()=>{if(!reduced.matches)requestAnimationFrame(tick)});
-$('#home').onpointermove=e=>{const r=field.getBoundingClientRect();mouseX=e.clientX-r.left;mouseY=e.clientY-r.top};
-$('#home').onpointerleave=()=>{mouseX=mouseY=-500};
-
-// Sweep the name through a short type mosaic without changing text width.
-function typeSweep(){
- const name=$('h1 .name');
- if(reduced.matches||$('canvas',name)||!visible||!name.animate)return;
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- const width=canvas.width=Math.ceil(name.getBoundingClientRect().width),height=canvas.height=name.offsetHeight;
- const style=getComputedStyle(name);
- ctx.font=style.fontWeight+' '+style.fontSize+' Geist';ctx.letterSpacing=style.letterSpacing;
- ctx.textBaseline='middle';ctx.fillText('Zilong Pan',0,height*.49);
- const mask=ctx.getImageData(0,0,width,height).data;
- ctx.clearRect(0,0,width,height);
- ctx.font='7px monospace';ctx.letterSpacing='0px';ctx.fillStyle='#262521';
- for(let y=3;y<height;y+=7)for(let x=1;x<width;x+=5){
-  if(mask[(y*width+x)*4+3]>45)ctx.fillText('ZILO+×01'[Math.floor(Math.random()*8)],x,y)
- }
- name.append(canvas);
- const time={duration:660,easing:'cubic-bezier(.3,.7,.2,1)'};
- name.animate([{color:'#191a19'},{color:'transparent',offset:.18},{color:'#191a19'}],time);
- canvas.animate([{opacity:0},{opacity:1,offset:.18},{opacity:0}],time).onfinish=()=>canvas.remove();
-}
-document.fonts.ready.then(typeSweep);
-$('h1 .name').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')typeSweep()});
