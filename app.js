@@ -118,15 +118,15 @@ for(const d of [search,project,film]){
 }
 const menu=$('#menu'),nav=$('#nav');
 function showMenu(on){
- nav.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);
+ nav.inert=!on;nav.classList.toggle('open',on);menu.textContent=on?'Close':'Menu';menu.setAttribute('aria-expanded',on);
  menu.setAttribute('aria-label',on?'收起导航':'展开导航');
 }
 menu.onclick=()=>showMenu(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{
- if(!menu.contains(e.target))showMenu(false);
+ if(!menu.contains(e.target)&&nav.classList.contains('open'))showMenu(false);
  if(e.target.closest('a[href="#works"]')&&activeTag!==-1)renderWorks(-1);
 });
-const navLinks=$$('nav a');
+const navLinks=$$('nav a[href^="#"]');
 function navState(){
  const here=navLinks.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.36).pop()||navLinks[0];
  navLinks.forEach(a=>a===here?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
@@ -134,6 +134,7 @@ function navState(){
  $('#mast').classList.toggle('paper',!atHome);
  $('.ask-float').hidden=atHome||$('footer').getBoundingClientRect().top<innerHeight-25;
 }
+nav.addEventListener('focusout',e=>{if(e.relatedTarget&&!nav.contains(e.relatedTarget)&&e.relatedTarget!==menu)showMenu(false)});
 addEventListener('resize',navState);addEventListener('scroll',navState,{passive:true});navState();
 
 // Local résumé retrieval; no network, no conversation storage.
