@@ -27,6 +27,7 @@ function runFilm(f,playing){
 }
 function toggle(on){
  paused=on;
+ motionPolicy(on);
  motion.textContent=on?'开启动效':'暂停动效';
  measure();
 }

@@ -12,10 +12,11 @@
 <link rel="icon" href="assets/zilo.svg">
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/highland.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="projects.js?v=2"></script>
-<script defer src="app.js?v=4"></script>
-<script defer src="scenes.js?v=4"></script>
+<script defer src="project-media.js?v=5"></script>
+<script defer src="app.js?v=5"></script>
+<script defer src="scenes.js?v=5"></script>
 <noscript><style>#home{height:100svh}.scene,.reel,#explore,[data-film],#menu,.view{display:none!important}</style></noscript></head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -92,8 +93,11 @@
  <div class="reel" aria-hidden="true"><div></div><img src="assets/zilo.svg" width="64" height="64" alt=""><div></div></div>
 </section>
 <section id="works" class="wrap block">
-<div class="sectop"><h2>精选项目 <sup>08</sup></h2><div class="view"><button aria-label="画廊视图" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button><button aria-label="列表视图" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></div>
-<div class="filters" aria-label="项目分类"></div>
+<div class="sectop"><h2>精选项目 <sup aria-live="polite">08</sup></h2><div class="view"><button aria-label="画廊视图" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button><button aria-label="列表视图" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></div>
+<div class="topic-row">
+ <div id="topics" class="filters" role="group" aria-label="项目分类"></div>
+ <button class="expand-topics" aria-controls="topics" aria-expanded="false" aria-label="展开所有分类" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
 <div id="grid"></div>
 <noscript><p>项目检索需要 JavaScript。<a href="resume.pdf">阅读五页完整简历 ↗</a></p></noscript>
 </section>
@@ -126,7 +130,8 @@
 <footer><div class="wrap"><h2>保持联系<span>.</span></h2><div class="contacts"><a href="mailto:2052332756@qq.com"><svg><use href="#mail"/></svg>2052332756@qq.com</a><a href="https://github.com/ZILO-Pan"><svg><use href="#git"/></svg>GitHub</a><a href="resume.pdf" download="潘子龙_简历_完整版_v4.pdf"><svg><use href="#download"/></svg>下载简历 PDF</a></div>
 <div class="end"><small>© 2026 ZILONG PAN</small><span>首页航拍和扫描画面为视觉示意，项目实拍另有标注。</span><a href="#home">回到顶部 ↑</a></div></div></footer>
 <button data-ask class="ask-float" aria-label="打开简历问答" hidden><svg><use href="#chat"/></svg></button>
-<dialog id="case" aria-labelledby="case-name"><div class="case-top"><div class="wrap"><button class="close" aria-label="返回上一页"><svg class="left"><use href="#arrow"/></svg> 返回</button><a href="resume.pdf" target="_blank" rel="noopener">个人简历 <svg class="ne"><use href="#arrow"/></svg></a></div></div><article></article></dialog>
+<dialog id="case" aria-labelledby="case-name"><div class="case-top"><div class="read-bar"></div><div class="wrap"><button class="close" aria-label="返回上一页"><svg class="left"><use href="#arrow"/></svg> 返回</button><a href="resume.pdf" target="_blank" rel="noopener">个人简历 <svg class="ne"><use href="#arrow"/></svg></a></div></div><article></article></dialog>
+<dialog id="zoom" aria-label="项目大图"><button class="close" aria-label="关闭大图"><svg><use href="#cross"/></svg></button><figure><img alt=""><figcaption></figcaption></figure></dialog>
 <dialog id="film" aria-label="Active Cabin OS 作品短片"><button class="close" aria-label="关闭短片"><svg><use href="#cross"/></svg></button><video playsinline controls muted preload="none" aria-label="座舱项目图片与动画短片，静音"></video></dialog>
 <dialog id="search" aria-label="简历问答"><div class="chat-head"><img src="assets/zilo.svg" alt="">问问 Zilo <small>本地简历检索</small><kbd>⌘ K</kbd><button class="close" aria-label="关闭问答"><svg><use href="#cross"/></svg></button></div>
 <div class="conversation" aria-live="polite"></div>

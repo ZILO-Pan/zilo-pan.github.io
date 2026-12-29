@@ -4,85 +4,251 @@ const $$ = (s,el=document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const svg = (id, cls='') => '<svg class="'+cls+'" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const num = n => String(n).padStart(2,'0');
+// Direct links should land on the index without playing through the opening film.
+if(location.hash==='#works'){
+ document.documentElement.style.scrollBehavior='auto';
+ addEventListener('pageshow',()=>requestAnimationFrame(()=>document.documentElement.style.removeProperty('scroll-behavior')),{once:true});
+}
 const grid = $('#grid');
-const indexOfWork = w => num(works.indexOf(w)+1);
 const titleLink = w => '#project/'+w.id;
 let activeTag = -1;
 const filters = $('.filters');
 filters.innerHTML=['全部',...topics].map((t,i)=>'<button data-tag="'+(i-1)+'">'+t+'</button>').join('');
+const topicToggle=$('.expand-topics');
+function expandTopics(open){
+ filters.classList.toggle('expanded',open);
+ topicToggle.setAttribute('aria-label',open?'收起分类':'展开所有分类');
+ topicToggle.setAttribute('aria-expanded',open);
+ if(!open)centerTopic($('.filters [aria-pressed=true]'));
+}
+function centerTopic(b){
+ if(b&&filters.scrollWidth>filters.clientWidth)
+  filters.scrollTo({left:b.offsetLeft-(filters.clientWidth-b.offsetWidth)/2,behavior:motionOff?'instant':'smooth'});
+}
+function topicWidth(){
+ const needed=[...filters.children].reduce((total,b)=>total+b.offsetWidth,0)
+  +(filters.children.length-1)*parseFloat(getComputedStyle(filters).columnGap);
+ topicToggle.hidden=needed<=filters.parentElement.clientWidth;
+ if(topicToggle.hidden&&filters.classList.contains('expanded'))expandTopics(false);
+}
+topicToggle.onclick=()=>expandTopics(!filters.classList.contains('expanded'));
+new ResizeObserver(topicWidth).observe(filters.parentElement);
+document.fonts.ready.then(topicWidth);
+
+const mediaQuery=matchMedia('(min-width: 881px) and (min-height: 610px)');
+const project=$('#case'), search=$('#search'), film=$('#film'), zoom=$('#zoom');
+let motionOff=reduced.matches||!!navigator.connection?.saveData;
+
+// Only play in the visible layer. Preserve manual pauses across scroll, overlays and tab changes.
+const players=new Map();
+function labelPlayer(video,playing){
+ const b=players.get(video)?.button;
+ if(!b)return;
+ b.innerHTML=svg(playing?'pause':'play');
+ b.setAttribute('aria-label',(playing?'暂停':'播放')+'预览 · '+video.dataset.title);
+}
+function updateVideo(v){
+ const state=players.get(v);
+ if(!state)return;
+ const inCase=project.contains(v);
+ const allowed=state.visible&&!document.hidden&&!zoom.open&&!search.open&&!film.open&&
+   (inCase?project.open&&(!v.closest('.chapter')||!mediaQuery.matches||v.closest('.current')):!project.open&&!grid.classList.contains('list'));
+ const play=!!(allowed&&(state.manual??!motionOff));
+ if(play===state.wanted)return;
+ state.wanted=play;
+ if(!play){v.pause();labelPlayer(v,false);return}
+ if(!v.hasAttribute('src'))v.src=v.dataset.src;
+ v.muted=true;
+ v.play().catch(()=>{
+  if(state.wanted&&v.paused){state.wanted=false;state.manual=false;labelPlayer(v,false)}
+ });
+}
+function syncPlayers(){players.forEach((state,v)=>updateVideo(v))}
+const inView=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  const state=players.get(e.target);
+  if(!state)continue;
+  state.visible=e.isIntersecting&&e.intersectionRatio>=.16;
+  updateVideo(e.target);
+ }
+},{threshold:[0,.16]});
+function watchVideos(root){
+ for(const v of $$('video',root)){
+  const button=$('.preview-toggle',v.closest('.work')||v.parentElement);
+  const state={visible:false,manual:null,wanted:false,button};
+  players.set(v,state);
+  if(button){
+   labelPlayer(v,false);
+   button.onclick=()=>{state.manual=!state.wanted;state.visible=true;updateVideo(v)};
+  }else{
+   // Native video controls must also work when autoplay is disabled.
+   v.src=v.dataset.src;
+  }
+  v.onplaying=()=>v.classList.add("ready");
+  v.onplay=()=>{
+   if(!state.wanted){state.manual=true;state.wanted=true;state.visible=true}
+   labelPlayer(v,true);
+  };
+  v.onpause=()=>{
+   if(!v.paused)return;
+   if(state.wanted){state.manual=false;state.wanted=false}
+   labelPlayer(v,false);
+  };
+  v.onerror=()=>{
+   if(button){button.hidden=true;v.hidden=true}
+   else{const still=document.createElement('img');still.src=v.poster;still.alt=v.getAttribute('aria-label');v.replaceWith(still);inView.unobserve(v);players.delete(v)}
+  };
+  inView.observe(v);
+ }
+}
+function releaseVideos(root){
+ $$('video',root).forEach(v=>{
+  inView.unobserve(v);players.delete(v);
+  v.onplaying=v.onpause=v.onplay=v.onerror=null;
+  v.pause();v.removeAttribute('src');v.load();
+ });
+}
+const modalObserver=new MutationObserver(syncPlayers);
+$$('dialog').forEach(d=>modalObserver.observe(d,{attributes:true,attributeFilter:['open']}));
+document.addEventListener('visibilitychange',syncPlayers);
+function motionPolicy(paused){
+ motionOff=paused;
+ document.body.classList.toggle('still',paused);
+ players.forEach(s=>s.manual=null);
+ syncPlayers();
+}
+const arrivals=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(!e.isIntersecting)return;
+  arrivals.unobserve(e.target);
+  if(motionOff)return;
+  e.target.animate([{opacity:0,transform:'translateY(19px)'},{opacity:1,transform:'none'}],
+    {duration:610,easing:'cubic-bezier(.2,.65,.25,1)'});
+ });
+},{threshold:.035});
+function reveal(root,selector){
+ $$(selector,root).forEach(el=>arrivals.observe(el));
+}
+function poster(w){return projectFilms[w.id]?.[1]||w.art}
+function card(w){
+ const movie=projectFilms[w.id];
+ return `<div class="work" data-id="${w.id}">
+  <a href="${titleLink(w)}">
+   <div class="art">
+    <img loading="lazy" src="assets/${poster(w)}.webp" alt="">
+    ${movie?`<video data-src="assets/${movie[0]}.mp4" data-title="${w.title}" aria-hidden="true" loop muted playsinline preload="none"></video>`:''}
+   </div>
+   <div class="desc"><div class="credit"><span>${w.org}</span><span>${w.date.slice(0,7)}</span></div>
+    <h3>${w.title}</h3><p>${w.summary}</p>
+   </div>
+  </a>
+  ${movie?'<button class="preview-toggle"></button>':''}
+ </div>`;
+}
+// Small grid tracks keep the DOM, keyboard order and mobile reading order identical.
+const measureCards=new ResizeObserver(entries=>{
+ for(const e of entries){
+  const tile=e.target.parentElement;
+  tile.style.setProperty('--rows',Math.ceil(e.target.getBoundingClientRect().height/4));
+  tile.style.setProperty('--art-height',$('.art',tile).offsetHeight+'px');
+ }
+});
 function renderWorks(i){
  activeTag=i;
  $$('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tag===i));
- const visible=works.filter(w=>i===-1 || w.tags.includes(i));
+ const visible=works.filter(w=>i===-1||w.tags.includes(i));
  $('#works sup').textContent=num(visible.length);
- grid.innerHTML=visible.map(w=>`
- <a class="work" href="${titleLink(w)}">
- <div class="art"><img loading="lazy" src="assets/${w.id==='cabin'?'display':w.art}.webp" alt=""><small>${indexOfWork(w)} / 08</small></div>
- <div class="desc"><div><small>${w.org}</small><h3>${w.title}</h3><p>${w.summary}</p></div>${svg('arrow','ne')}</div>
- </a>`).join('');
- $$('.art').forEach(el=>el.addEventListener('pointerenter',effect));
+ releaseVideos(grid);measureCards.disconnect();
+ $$('.work',grid).forEach(el=>arrivals.unobserve(el));
+ grid.innerHTML=visible.map(card).join('');
+ $$('.work>a',grid).forEach(a=>measureCards.observe(a));
+ watchVideos(grid);
+ reveal(grid,'.work');
 }
 renderWorks(-1);
 $$('[data-tag]').forEach(b=>b.onclick=()=>{
- renderWorks(+b.dataset.tag);
- 
+ if(activeTag!==+b.dataset.tag)renderWorks(+b.dataset.tag);
+ expandTopics(false);
 });
 $$('.view button').forEach((b,i)=>b.onclick=()=>{
  grid.classList.toggle('list',!!i);
  $$('.view button').forEach(a=>a.setAttribute('aria-pressed',a===b));
+ syncPlayers();
 });
-function effect(e){
- const art=e.currentTarget,img=$('img',art);
- if(reduced.matches||e.pointerType!=='mouse'||grid.classList.contains('list')||!img.complete||!img.naturalWidth||$('canvas',art))return;
- const layer=document.createElement('canvas'),ctx=layer.getContext('2d'),step=6;
- const w=Math.ceil(art.offsetWidth/step),h=Math.ceil(art.offsetHeight/9);
- layer.width=w*step;layer.height=h*9;
- ctx.drawImage(img,0,0,w,h);
- let pixels;
- try{pixels=ctx.getImageData(0,0,w,h).data}catch{return}
- ctx.fillStyle='#fbfaf7';ctx.fillRect(0,0,layer.width,layer.height);
- ctx.font='9px monospace';
- for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-  const k=(j*w+i)*4, v=(pixels[k]+pixels[k+1]*2+pixels[k+2])/4;
-  ctx.fillStyle='rgb('+pixels[k]*.7+','+pixels[k+1]*.7+','+pixels[k+2]*.7+')';
-  ctx.fillText('@#MW82?+:. '[Math.floor(v/24)],i*step,j*9+8);
- }
- art.append(layer);
- const anim=layer.animate([{opacity:0},{opacity:.73,offset:.21},{opacity:0}],{duration:520});
- anim.onfinish=()=>layer.remove();
-}
 
 // The address of a project is shareable. Back restores the previous place.
-const project=$('#case'),search=$('#search');
 function caseMedia(w){
- if(w.id==='cabin')return `<figure class="case-cover"><video controls playsinline muted preload="metadata" src="assets/cabin-film.mp4" poster="assets/display.webp" aria-label="Active Cabin OS 静音短片"></video><figcaption>Active Cabin OS　/　项目原型、HMI 设计与现场照片剪辑 · 00:16</figcaption></figure>`;
+ const m=projectFilms[w.id];
+ if(m)return `<figure class="case-cover"><video controls loop playsinline muted preload="none" data-src="assets/${m[0]}.mp4" poster="assets/${m[1]}.webp" aria-label="${m[3]}"></video>
+ <figcaption>${m[3]} · ${m[2]}</figcaption></figure>`;
  return `<figure class="case-cover"><img src="assets/${w.art}.webp" alt="${w.title}概念插画"><figcaption>AI 概念插画 · 非项目实拍</figcaption></figure>`;
+}
+let chapters=[],step=-1,scrollFrame=0;
+function readPosition(){
+ scrollFrame=0;
+ if(!project.open)return;
+ const height=project.clientHeight;
+ const percent=project.scrollTop/Math.max(1,project.scrollHeight-height);
+ $('.read-bar').style.transform='scaleX('+Math.min(1,Math.max(0,percent))+')';
+ let current=0;
+ if(mediaQuery.matches){
+  chapters.forEach((el,i)=>{if($('.reading',el).getBoundingClientRect().top<=height*.55)current=i});
+ }
+ if(current!==step){
+  chapters.forEach((el,i)=>el.classList.toggle('current',i===current));
+  step=current;
+ }
+ syncPlayers();
+}
+function scheduleRead(){if(!scrollFrame)scrollFrame=requestAnimationFrame(readPosition)}
+project.addEventListener('scroll',scheduleRead,{passive:true});
+window.addEventListener('resize',scheduleRead);
+function clearArticle(){
+ releaseVideos(project);
+ $$('article *',project).forEach(el=>arrivals.unobserve(el));
+ chapters=[];step=-1;
 }
 function openProject(w){
  if(search.open)search.close();
+ if(zoom.open)zoom.close();
+ clearArticle();
  document.title=w.title+' — 潘子龙 Zilong Pan';
  const pool=works.filter(a=>activeTag===-1||a.tags.includes(activeTag));
  const list=pool.length>1&&pool.includes(w)?pool:works;
- const next=list[(list.indexOf(w)+1)%list.length];
+ const related=[1,2].slice(0,list.length-1).map(k=>list[(list.indexOf(w)+k)%list.length]);
  $('article',project).innerHTML=`
- <div class="case-intro"><div class="byline"><span>${w.org}</span><span>${w.date}</span></div>
- <h2 id="case-name">${w.title}</h2><p>${w.summary}</p><small>${w.role}</small></div>
- ${caseMedia(w)}
- <section class="case-body"><p class="lead">${w.lead}</p>
- <div class="facts">${w.facts.split(',').map(pair=>{const [v,label]=pair.split('|');return '<div><b>'+v+'</b><span>'+label+'</span></div>'}).join('')}</div>
- ${w.sections.map(([t,p])=>'<h3>'+t+'</h3><p>'+p+'</p>').join('')}
- ${w.id==='cabin'?'<div class="gallery">'+[['display','三联屏交互界面设计'],['prototype','座舱硬件原型 · 实拍'],['driver','方向盘与仿真环境 · 体验现场']].map(([img,caption])=>'<figure><img loading="lazy" src="assets/'+img+'.webp" alt="'+caption+'"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>':''}
- ${w.url?'<a class="external" target="_blank" rel="noopener" href="'+w.url+'">在 GitHub 查看开源项目 ↗</a>':''}
- <a class="next-case" href="${titleLink(next)}"><small>下一个项目</small>${next.title} ${svg('arrow')}</a></section>`;
+  <header class="case-intro">
+   <div class="byline"><span>${w.date}</span><span>${w.org}</span></div>
+   <h2 id="case-name" tabindex="-1">${w.title}</h2><p>${w.summary}</p>
+   <small>${w.role}</small>
+  </header>
+  ${caseMedia(w)}
+  <div class="case-body"><p class="lead">${w.lead}</p>
+   <div class="facts">${w.facts.split(',').map(pair=>{const [v,label]=pair.split('|');return '<div><b>'+v+'</b><span>'+label+'</span></div>'}).join('')}</div>
+  </div>
+  ${chapterMarkup(w)}
+  ${w.url?'<div class="source-link"><a class="external" target="_blank" rel="noopener" href="'+w.url+'">在 GitHub 查看开源项目 ↗</a></div>':''}
+  <section class="further"><h3>继续浏览</h3><div>
+   ${related.map(a=>`<a href="${titleLink(a)}"><img loading="lazy" src="assets/${poster(a)}.webp" alt=""><span>${a.org}</span><h4>${a.title} ${svg('arrow','ne')}</h4></a>`).join('')}
+  </div></section>`;
  if(!project.open)project.showModal();
  project.scrollTo({top:0,behavior:'instant'});
+ $('#case-name').focus({preventScroll:true});
+ chapters=$$('.chapter',project);
+ watchVideos(project);readPosition();
+ reveal(project,'.case-intro,.case-cover,.lead,.facts,.reading,.further');
+ $$('.enlarge',project).forEach(b=>b.onclick=()=>{
+  const img=$('img',b);
+  $('img',zoom).src=img.src;$('img',zoom).alt=img.alt;
+  $('figcaption',zoom).textContent=img.alt;zoom.showModal();
+ });
 }
 const homeTitle=document.title;
 project.addEventListener('close',()=>{
+ if(project.open)return;
  document.title=homeTitle;
- $('video',project)?.pause();
+ clearArticle();$('article',project).replaceChildren();
 });
-const film=$('#film');
 $$('[data-film]').forEach(el=>el.onclick=()=>{
  const video=$('video',film);
  if(!video.hasAttribute('src'))video.src='assets/cabin-film.mp4';
@@ -90,13 +256,14 @@ $$('[data-film]').forEach(el=>el.onclick=()=>{
 });
 film.onclose=()=>$('video',film).pause();
 function route(){
+ if(zoom.open)zoom.close();
  const w=works.find(a=>titleLink(a)===location.hash);
  if(w)openProject(w);
  else if(project.open) project.close();
 }
 function closeCase(){
  if(history.state?.fromProjectLink)history.back();
- else{history.replaceState(null,'','#works');project.close();$('#works').scrollIntoView()}
+ else{history.replaceState(null,'','#works');project.close();$('#works').scrollIntoView({behavior:'instant'})}
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');
@@ -110,7 +277,7 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('hashchange',route);
 route();
-for(const d of [search,project,film]){
+for(const d of [search,project,film,zoom]){
  const exit=d===project?closeCase:()=>d.close();
  $('.close',d).onclick=exit;
  d.oncancel=e=>{e.preventDefault();exit()};
@@ -124,7 +291,7 @@ function showMenu(on){
 menu.onclick=()=>showMenu(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{
  if(!menu.contains(e.target)&&nav.classList.contains('open'))showMenu(false);
- if(e.target.closest('a[href="#works"]')&&activeTag!==-1)renderWorks(-1);
+ if(e.target.closest('a[href="#works"]')){if(activeTag!==-1)renderWorks(-1);expandTopics(false)}
 });
 const navLinks=$$('nav a[href^="#"]');
 function navState(){
