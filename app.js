@@ -255,11 +255,26 @@ $$('[data-film]').forEach(el=>el.onclick=()=>{
  film.showModal();video.currentTime=0;video.play().catch(()=>{});
 });
 film.onclose=()=>$('video',film).pause();
+// A browser back gesture may start scrolling to #works after closing the dialog.
+// Remember the actual card and its viewport offset, even across orientation changes.
+let returnPoint=null;
 function route(){
  if(zoom.open)zoom.close();
  const w=works.find(a=>titleLink(a)===location.hash);
  if(w)openProject(w);
- else if(project.open) project.close();
+ else if(project.open){
+  project.close();
+  if(returnPoint&&returnPoint.hash===location.hash){
+   const {link,offset,y,hash}=returnPoint;
+   const restore=()=>{
+    if(project.open||location.hash!==hash)return;
+    const target=link?.getClientRects().length ? scrollY+link.getBoundingClientRect().top-offset : y;
+    window.scrollTo({top:target,behavior:'instant'});
+   };
+   restore();
+   requestAnimationFrame(restore);
+  }
+ }
 }
 function closeCase(){
  if(history.state?.fromProjectLink)history.back();
@@ -271,7 +286,11 @@ document.addEventListener('click',e=>{
  if(a.hash.startsWith('#project/')){
   e.preventDefault();
   if(project.open)history.replaceState(history.state,'',a.hash);
-  else history.pushState({fromProjectLink:true},'',a.hash);
+  else{
+   const link=a.closest('.work');
+   returnPoint={hash:location.hash,y:scrollY,link,offset:link?.getBoundingClientRect().top};
+   history.pushState({fromProjectLink:true},'',a.hash);
+  }
   route();
  }else if(search.open)search.close();
 });
